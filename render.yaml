@@ -1,3 +1,9 @@
+databases:
+  - name: securaembed-db
+    databaseName: securaembed_cctv
+    user: securaembed
+    plan: free
+
 services:
   - type: web
     name: securaembed-backend
@@ -7,11 +13,13 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: securaembed-db
+          property: connectionString
       - key: FRONTEND_URL
-        sync: false
+        value: https://aipowered-threat-modeling.vercel.app
       - key: CORS_ORIGINS
-        sync: false
+        value: https://aipowered-threat-modeling-preetam13.vercel.app,https://aipowered-threat-modeling-git-main-preetam13.vercel.app
       - key: SECRET_KEY
         generateValue: true
       - key: CREDENTIAL_ENCRYPTION_KEY

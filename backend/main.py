@@ -47,19 +47,20 @@ def init_database():
                 print("[SecuraEmbed] Default admin password initialized: admin / Admin@SecuraEmbed1")
 
             # Ensure STRIDE simulation event types exist in MySQL ENUM
-            try:
-                from sqlalchemy import text
-                db.execute(text(
-                    "ALTER TABLE security_events MODIFY COLUMN event_type ENUM("
-                    "'failed_login','rtsp_attempt','auth_failure',"
-                    "'unknown_ip_access','stream_session','port_scan',"
-                    "'connection_attempt','onvif_event','gateway_event',"
-                    "'config_tampering','untraced_access','stream_exposure',"
-                    "'privilege_escalation','other') NOT NULL"
-                ))
-                db.commit()
-            except Exception:
-                db.rollback()
+            if engine.dialect.name == "mysql":
+                try:
+                    from sqlalchemy import text
+                    db.execute(text(
+                        "ALTER TABLE security_events MODIFY COLUMN event_type ENUM("
+                        "'failed_login','rtsp_attempt','auth_failure',"
+                        "'unknown_ip_access','stream_session','port_scan',"
+                        "'connection_attempt','onvif_event','gateway_event',"
+                        "'config_tampering','untraced_access','stream_exposure',"
+                        "'privilege_escalation','other') NOT NULL"
+                    ))
+                    db.commit()
+                except Exception:
+                    db.rollback()
 
             # Seed detection rules if missing
             extra_rules = [

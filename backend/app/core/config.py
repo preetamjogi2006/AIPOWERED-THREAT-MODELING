@@ -52,6 +52,10 @@ class Settings(BaseSettings):
     def SQLALCHEMY_DATABASE_URL(self) -> str:
         raw_url = (self.DATABASE_URL or self.MYSQL_URL).strip()
         if raw_url:
+            if raw_url.startswith("postgres://"):
+                return raw_url.replace("postgres://", "postgresql+psycopg2://", 1)
+            if raw_url.startswith("postgresql://"):
+                return raw_url.replace("postgresql://", "postgresql+psycopg2://", 1)
             if raw_url.startswith("mysql://"):
                 return raw_url.replace("mysql://", "mysql+pymysql://", 1)
             if raw_url.startswith("mariadb://"):

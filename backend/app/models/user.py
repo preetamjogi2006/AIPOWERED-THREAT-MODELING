@@ -1,10 +1,10 @@
 """SQLAlchemy ORM models."""
 from sqlalchemy import (
-    Column, Integer, String, Text, DateTime, Enum, BigInteger,
+    Column, Integer, String, Text, DateTime, BigInteger,
     ForeignKey, SmallInteger, JSON, func
 )
 from sqlalchemy.orm import relationship
-from app.core.database import Base
+from app.core.database import Base, portable_enum
 import enum
 
 
@@ -20,7 +20,7 @@ class User(Base):
     username = Column(String(100), unique=True, nullable=False, index=True)
     email = Column(String(255), unique=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
-    role = Column(Enum("central_authority_admin", "cctv_owner"), nullable=False, default="cctv_owner")
+    role = Column(portable_enum("central_authority_admin", "cctv_owner"), nullable=False, default="cctv_owner")
     full_name = Column(String(255))
     phone = Column(String(30))
     is_active = Column(SmallInteger, default=1)

@@ -1,9 +1,9 @@
 from sqlalchemy import (
-    Column, Integer, BigInteger, String, Text, DateTime, Enum,
+    Column, Integer, BigInteger, String, Text, DateTime,
     SmallInteger, ForeignKey, JSON, func
 )
 from sqlalchemy.orm import relationship
-from app.core.database import Base
+from app.core.database import Base, portable_enum
 
 
 class SecurityEvent(Base):
@@ -15,7 +15,7 @@ class SecurityEvent(Base):
     source_ip = Column(String(45), index=True)
     destination_ip = Column(String(45))
     event_type = Column(
-        Enum("failed_login", "rtsp_attempt", "auth_failure",
+        portable_enum("failed_login", "rtsp_attempt", "auth_failure",
              "unknown_ip_access", "stream_session", "port_scan",
              "connection_attempt", "onvif_event", "gateway_event",
              "config_tampering", "untraced_access", "stream_exposure",
@@ -44,7 +44,7 @@ class DetectionRule(Base):
     event_type = Column(String(100))
     threshold = Column(Integer, default=5)
     time_window_seconds = Column(Integer, default=120)
-    severity = Column(Enum("low", "medium", "high", "critical"), default="medium")
+    severity = Column(portable_enum("low", "medium", "high", "critical"), default="medium")
     is_active = Column(SmallInteger, default=1)
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
@@ -61,12 +61,12 @@ class SecurityIncident(Base):
     source_ip = Column(String(45))
     event_category = Column(String(100), nullable=False)
     detection_method = Column(
-        Enum("direct_camera", "network_gateway", "correlation", "manual"),
+        portable_enum("direct_camera", "network_gateway", "correlation", "manual"),
         nullable=False
     )
-    severity = Column(Enum("low", "medium", "high", "critical"), nullable=False, index=True)
+    severity = Column(portable_enum("low", "medium", "high", "critical"), nullable=False, index=True)
     confidence = Column(SmallInteger, default=50)
-    status = Column(Enum("open", "investigating", "resolved", "false_positive"), default="open", index=True)
+    status = Column(portable_enum("open", "investigating", "resolved", "false_positive"), default="open", index=True)
     description = Column(Text)
     recommended_action = Column(Text)
     rule_id = Column(Integer, ForeignKey("detection_rules.id", ondelete="SET NULL"))
@@ -105,8 +105,8 @@ class Notification(Base):
     id = Column(Integer, primary_key=True)
     incident_id = Column(Integer, ForeignKey("security_incidents.id", ondelete="CASCADE"), nullable=False, index=True)
     recipient_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    notification_type = Column(Enum("websocket", "email", "sms"), nullable=False)
-    status = Column(Enum("pending", "sent", "delivered", "failed", "acknowledged"), default="pending")
+    notification_type = Column(portable_enum("websocket", "email", "sms"), nullable=False)
+    status = Column(portable_enum("pending", "sent", "delivered", "failed", "acknowledged"), default="pending")
     message = Column(Text)
     sent_at = Column(DateTime)
     acknowledged_at = Column(DateTime)
@@ -123,7 +123,7 @@ class NotificationDeliveryLog(Base):
     id = Column(Integer, primary_key=True)
     notification_id = Column(Integer, ForeignKey("notifications.id", ondelete="CASCADE"), nullable=False, index=True)
     attempt_number = Column(Integer, default=1)
-    status = Column(Enum("success", "failed"), nullable=False)
+    status = Column(portable_enum("success", "failed"), nullable=False)
     error_message = Column(Text)
     attempted_at = Column(DateTime, server_default=func.now())
 
@@ -190,7 +190,7 @@ class StrideThreat(Base):
     incident_id = Column(Integer, ForeignKey("security_incidents.id", ondelete="CASCADE"), index=True)
     device_id = Column(Integer, ForeignKey("cctv_devices.id", ondelete="SET NULL"), index=True)
     stride_category = Column(
-        Enum(
+        portable_enum(
             "Spoofing",
             "Tampering",
             "Repudiation",
@@ -208,11 +208,11 @@ class StrideThreat(Base):
     likelihood = Column(SmallInteger, nullable=False, default=3)
     impact = Column(SmallInteger, nullable=False, default=3)
     risk_score = Column(SmallInteger, nullable=False, default=9)
-    severity = Column(Enum("low", "medium", "high", "critical"), nullable=False, default="medium")
+    severity = Column(portable_enum("low", "medium", "high", "critical"), nullable=False, default="medium")
     ai_analysis = Column(Text)
     recommended_mitigation = Column(Text)
     validation_status = Column(
-        Enum("Passed", "Failed", "Not Tested", "Unsupported"),
+        portable_enum("Passed", "Failed", "Not Tested", "Unsupported"),
         nullable=False,
         default="Not Tested",
     )
@@ -231,7 +231,7 @@ class SecurityValidationResult(Base):
     incident_id = Column(Integer, ForeignKey("security_incidents.id", ondelete="SET NULL"))
     check_name = Column(String(100), nullable=False)
     status = Column(
-        Enum("Passed", "Failed", "Not Tested", "Unsupported"),
+        portable_enum("Passed", "Failed", "Not Tested", "Unsupported"),
         nullable=False,
         default="Not Tested",
     )

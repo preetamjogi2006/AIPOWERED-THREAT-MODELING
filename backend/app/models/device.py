@@ -1,9 +1,9 @@
 from sqlalchemy import (
-    Column, Integer, String, Text, DateTime, Enum, SmallInteger,
+    Column, Integer, String, Text, DateTime, SmallInteger,
     ForeignKey, JSON, func
 )
 from sqlalchemy.orm import relationship
-from app.core.database import Base
+from app.core.database import Base, portable_enum
 
 
 class CCTVDevice(Base):
@@ -17,13 +17,13 @@ class CCTVDevice(Base):
     ip_address = Column(String(45), nullable=False, index=True)
     port = Column(Integer, default=80)
     installation_location = Column(String(500))
-    camera_type = Column(Enum("dome", "bullet", "ptz", "fisheye", "box", "other"), default="dome")
-    connection_type = Column(Enum("wired", "wireless", "poe", "other"), default="wired")
+    camera_type = Column(portable_enum("dome", "bullet", "ptz", "fisheye", "box", "other"), default="dome")
+    connection_type = Column(portable_enum("wired", "wireless", "poe", "other"), default="wired")
     onvif_username = Column(String(255))
     onvif_password_enc = Column(String(512))
     rtsp_url = Column(String(1000))
-    monitoring_status = Column(Enum("active", "inactive", "maintenance"), default="active")
-    connection_status = Column(Enum("online", "offline", "unknown"), default="unknown")
+    monitoring_status = Column(portable_enum("active", "inactive", "maintenance"), default="active")
+    connection_status = Column(portable_enum("online", "offline", "unknown"), default="unknown")
     last_seen = Column(DateTime)
     supports_onvif = Column(SmallInteger, default=0)
     supports_rtsp = Column(SmallInteger, default=0)
@@ -64,9 +64,9 @@ class MonitoringGateway(Base):
     api_key_hash = Column(String(512), nullable=False)
     owner_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     description = Column(Text)
-    connection_type = Column(Enum("mirror_port", "network_tap", "firewall_telemetry", "other"), default="mirror_port")
+    connection_type = Column(portable_enum("mirror_port", "network_tap", "firewall_telemetry", "other"), default="mirror_port")
     ip_address = Column(String(45))
-    status = Column(Enum("active", "inactive", "error"), default="inactive")
+    status = Column(portable_enum("active", "inactive", "error"), default="inactive")
     last_heartbeat = Column(DateTime)
     last_event_time = Column(DateTime)
     version = Column(String(50))
