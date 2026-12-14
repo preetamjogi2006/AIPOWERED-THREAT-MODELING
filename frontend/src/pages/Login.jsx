@@ -110,7 +110,7 @@ export default function Login() {
       navigate('/')
     } catch (err) {
       if (!err.response || err.response.status >= 500) {
-        setError('Cannot connect to backend server (http://127.0.0.1:8000). Make sure Python backend and MySQL are running.')
+        setError('Cannot connect to backend server. Make sure the backend API and MySQL database are running.')
       } else {
         setError(err.response?.data?.detail || 'Invalid username or password.')
       }

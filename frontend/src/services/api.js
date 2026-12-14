@@ -1,9 +1,18 @@
 import axios from 'axios'
 
+const rawApiOrigin = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '')
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: rawApiOrigin ? `${rawApiOrigin}/api` : '/api',
   headers: { 'Content-Type': 'application/json' },
 })
+
+export function getWebSocketUrl(userId, token) {
+  const rawWsOrigin = (import.meta.env.VITE_WS_URL || '').trim().replace(/\/+$/, '')
+  const wsOrigin = rawWsOrigin
+    || (rawApiOrigin ? rawApiOrigin.replace(/^http/i, 'ws') : 'ws://localhost:8000')
+  return `${wsOrigin}/ws/${userId}?token=${encodeURIComponent(token)}`
+}
 
 export function getStoredToken() {
   return localStorage.getItem('token') || sessionStorage.getItem('token')

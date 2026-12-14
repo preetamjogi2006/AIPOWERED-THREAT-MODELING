@@ -3,6 +3,10 @@ from functools import lru_cache
 
 
 class Settings(BaseSettings):
+    # Optional full connection string (used by Railway/Render/cloud MySQL providers)
+    DATABASE_URL: str = ""
+    MYSQL_URL: str = ""
+
     # Database
     DB_HOST: str = "localhost"
     DB_PORT: int = 3306
@@ -37,19 +41,37 @@ class Settings(BaseSettings):
     # Reports
     REPORTS_DIR: str = "../reports"
 
-    # Frontend
+    # Frontend & CORS
     FRONTEND_URL: str = "http://localhost:5173"
+    CORS_ORIGINS: str = ""
 
     # Credential encryption
     CREDENTIAL_ENCRYPTION_KEY: str = ""
 
     @property
-    def DATABASE_URL(self) -> str:
+    def SQLALCHEMY_DATABASE_URL(self) -> str:
+        raw_url = (self.DATABASE_URL or self.MYSQL_URL).strip()
+        if raw_url:
+            if raw_url.startswith("mysql://"):
+                return raw_url.replace("mysql://", "mysql+pymysql://", 1)
+            if raw_url.startswith("mariadb://"):
+                return raw_url.replace("mariadb://", "mysql+pymysql://", 1)
+            return raw_url
         return (
             f"mysql+pymysql://{self.DB_USER}:{self.DB_PASSWORD}"
             f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
             f"?charset=utf8mb4"
         )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        origins = ["http://localhost:5173", "http://localhost:3000"]
+        for raw in (self.FRONTEND_URL, self.CORS_ORIGINS):
+            for item in raw.split(","):
+                cleaned = item.strip().rstrip("/")
+                if cleaned and cleaned not in origins:
+                    origins.append(cleaned)
+        return origins
 
     class Config:
         env_file = ".env"

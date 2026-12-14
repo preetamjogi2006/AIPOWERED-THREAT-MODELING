@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react'
-import { clearAuthStorage } from '../services/api.js'
+import { clearAuthStorage, getWebSocketUrl } from '../services/api.js'
 
 const AuthContext = createContext(null)
 
@@ -74,7 +74,7 @@ export function AuthProvider({ children }) {
   // WebSocket connection for real-time alerts
   useEffect(() => {
     if (!user || !token) return
-    const wsUrl = `ws://localhost:8000/ws/${user.id}?token=${encodeURIComponent(token)}`
+    const wsUrl = getWebSocketUrl(user.id, token)
     const ws = new WebSocket(wsUrl)
     wsRef.current = ws
 
