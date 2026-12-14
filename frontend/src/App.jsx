@@ -6,7 +6,6 @@ import Login from './pages/Login.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import CCTVRegistration from './pages/CCTVRegistration.jsx'
-import HybridConnection from './pages/HybridConnection.jsx'
 import IntrusionDetection from './pages/IntrusionDetection.jsx'
 import InstantAlerts from './pages/InstantAlerts.jsx'
 import AIThreatAnalysis from './pages/AIThreatAnalysis.jsx'
@@ -26,7 +25,6 @@ function AppRoutes() {
       <Route path="/" element={<RequireAuth><Layout /></RequireAuth>}>
         <Route index element={<Dashboard />} />
         <Route path="devices" element={<CCTVRegistration />} />
-        <Route path="connection" element={<HybridConnection />} />
         <Route path="detection" element={<IntrusionDetection />} />
         <Route path="alerts" element={<InstantAlerts />} />
         <Route path="ai-analysis" element={<AIThreatAnalysis />} />

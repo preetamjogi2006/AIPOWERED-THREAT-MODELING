@@ -77,40 +77,17 @@ CREATE TABLE IF NOT EXISTS camera_capabilities (
 ) ENGINE=InnoDB;
 
 -- ============================================================
--- MONITORING GATEWAYS
--- ============================================================
-CREATE TABLE IF NOT EXISTS monitoring_gateways (
-  id              INT AUTO_INCREMENT PRIMARY KEY,
-  gateway_name    VARCHAR(255) NOT NULL,
-  api_key_hash    VARCHAR(512) NOT NULL,
-  owner_id        INT NOT NULL,
-  description     TEXT,
-  connection_type ENUM('mirror_port','network_tap','firewall_telemetry','other') DEFAULT 'mirror_port',
-  ip_address      VARCHAR(45),
-  status          ENUM('active','inactive','error') DEFAULT 'inactive',
-  last_heartbeat  DATETIME,
-  last_event_time DATETIME,
-  version         VARCHAR(50),
-  created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE,
-  INDEX idx_gateways_owner (owner_id),
-  INDEX idx_gateways_status (status)
-) ENGINE=InnoDB;
-
--- ============================================================
 -- SECURITY EVENTS (raw collected events)
 -- ============================================================
 CREATE TABLE IF NOT EXISTS security_events (
   id              BIGINT AUTO_INCREMENT PRIMARY KEY,
   device_id       INT,
-  gateway_id      INT,
   source_ip       VARCHAR(45),
   destination_ip  VARCHAR(45),
   event_type      ENUM(
     'failed_login','rtsp_attempt','auth_failure',
     'unknown_ip_access','stream_session','port_scan',
-    'connection_attempt','onvif_event','gateway_event','other'
+    'connection_attempt','onvif_event','other'
   ) NOT NULL,
   protocol        VARCHAR(50),
   port            INT,
@@ -120,7 +97,6 @@ CREATE TABLE IF NOT EXISTS security_events (
   processed       TINYINT(1) DEFAULT 0,
   created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (device_id) REFERENCES cctv_devices(id) ON DELETE SET NULL,
-  FOREIGN KEY (gateway_id) REFERENCES monitoring_gateways(id) ON DELETE SET NULL,
   INDEX idx_events_device (device_id),
   INDEX idx_events_source_ip (source_ip),
   INDEX idx_events_type (event_type),
@@ -153,7 +129,7 @@ CREATE TABLE IF NOT EXISTS security_incidents (
   device_id       INT,
   source_ip       VARCHAR(45),
   event_category  VARCHAR(100) NOT NULL,
-  detection_method ENUM('direct_camera','network_gateway','correlation','manual') NOT NULL,
+  detection_method ENUM('direct_camera','correlation','manual') NOT NULL,
   severity        ENUM('low','medium','high','critical') NOT NULL,
   confidence      TINYINT UNSIGNED NOT NULL DEFAULT 50 COMMENT 'Percentage 0-100',
   status          ENUM('open','investigating','resolved','false_positive') DEFAULT 'open',

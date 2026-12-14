@@ -22,7 +22,7 @@
 3. Click **Admin** next to MySQL (opens phpMyAdmin)
 4. Click **SQL** tab, paste and run the contents of `database/schema.sql`
 
-> The schema creates the `securaembed_cctv` database with all 13 tables and default detection rules.
+> The schema creates the `securaembed_cctv` database with all tables and default detection rules.
 
 ---
 
@@ -112,7 +112,7 @@ Create additional users (CCTV Owners) via the Register API or add to `users` tab
 
 ## Full Demo Workflow
 
-Follow these steps to demonstrate all 6 features end-to-end:
+Follow these steps to demonstrate the core features end-to-end:
 
 ### 1. Login
 - Open http://localhost:5173
@@ -123,34 +123,29 @@ Follow these steps to demonstrate all 6 features end-to-end:
 - Fill in any IP (e.g. `192.168.1.100`), name, and location
 - Click **Register Camera**
 
-### 3. Test Connection (Feature 2 — Direct)
-- Go to **Hybrid Connection**
-- Click **Test** next to your camera
+### 3. Test Direct Camera Connection
+- Go to **CCTV Registration**
+- Click the **Test Connection** icon next to your camera
 - See real TCP/HTTP/RTSP/ONVIF results
 
-### 4. Register Monitoring Gateway (Feature 2 — Gateway)
-- Go to **Hybrid Connection** → **Register Gateway**
-- Save the generated API key
-- Start the gateway: `cd gateway && python gateway.py --server http://localhost:8000 --key YOUR_KEY`
-
-### 5. Run Intrusion Detection Simulation (Feature 3)
+### 4. Run Intrusion Detection Simulation
 - Go to **Intrusion Detection**
 - Select your camera, choose `failed_login`, set count to `6`
 - Click **Run Simulation**
 - The IDS engine runs against the simulated events
 - An incident is created if threshold is exceeded
 
-### 6. View Real-Time Alert (Feature 4)
+### 5. View Real-Time Alert
 - The bell icon in the top bar shows the new alert
 - Go to **Instant Alerts** to see notification history
 
-### 7. AI Analysis (Feature 5)
+### 6. AI Analysis
 - Go to **AI Threat Analysis**
 - Select the incident from the dropdown
-- Click **Analyze with AI**
+- Click **Analyze with AI & STRIDE**
 - View the structured analysis (requires OPENAI_API_KEY)
 
-### 8. Generate PDF Report (Feature 6)
+### 7. Generate PDF Report
 - Go to **Security Reports**
 - Select the incident → Generate PDF
 - Click **Download PDF**
@@ -163,7 +158,7 @@ Follow these steps to demonstrate all 6 features end-to-end:
 mini_project/
 ├── start_all.bat              ← Start everything
 ├── database/
-│   └── schema.sql             ← MySQL schema (13 tables)
+│   └── schema.sql             ← MySQL schema
 ├── backend/
 │   ├── main.py                ← FastAPI entry point
 │   ├── requirements.txt
@@ -173,7 +168,6 @@ mini_project/
 │       ├── api/               ← 8 route modules
 │       │   ├── auth.py        ← Login, register, JWT
 │       │   ├── devices.py     ← CCTV registration
-│       │   ├── gateways.py    ← Monitoring gateway
 │       │   ├── incidents.py   ← Intrusion detection + simulation
 │       │   ├── notifications.py
 │       │   ├── ai_analysis.py ← OpenAI integration
@@ -207,14 +201,10 @@ mini_project/
 │           ├── Login.jsx
 │           ├── Dashboard.jsx
 │           ├── CCTVRegistration.jsx
-│           ├── HybridConnection.jsx
 │           ├── IntrusionDetection.jsx
 │           ├── InstantAlerts.jsx
 │           ├── AIThreatAnalysis.jsx
 │           └── SecurityReports.jsx
-├── gateway/
-│   ├── gateway.py             ← Network monitoring gateway
-│   └── requirements-gateway.txt
 └── reports/                   ← Generated PDF reports stored here
 ```
 
@@ -229,10 +219,6 @@ mini_project/
 | GET | `/api/devices` | List cameras |
 | POST | `/api/devices` | Register camera |
 | POST | `/api/devices/{id}/test-connection` | Test camera |
-| GET | `/api/gateways` | List gateways |
-| POST | `/api/gateways` | Register gateway |
-| POST | `/api/gateways/heartbeat` | Gateway heartbeat |
-| POST | `/api/gateways/events` | Submit events |
 | GET | `/api/incidents` | List incidents |
 | POST | `/api/incidents/simulate` | Demo simulation |
 | POST | `/api/ai/analyze/{id}` | Run AI analysis |

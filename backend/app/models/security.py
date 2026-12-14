@@ -11,13 +11,12 @@ class SecurityEvent(Base):
 
     id = Column(BigInteger, primary_key=True, index=True)
     device_id = Column(Integer, ForeignKey("cctv_devices.id", ondelete="SET NULL"), index=True)
-    gateway_id = Column(Integer, ForeignKey("monitoring_gateways.id", ondelete="SET NULL"))
     source_ip = Column(String(45), index=True)
     destination_ip = Column(String(45))
     event_type = Column(
         portable_enum("failed_login", "rtsp_attempt", "auth_failure",
              "unknown_ip_access", "stream_session", "port_scan",
-             "connection_attempt", "onvif_event", "gateway_event",
+             "connection_attempt", "onvif_event",
              "config_tampering", "untraced_access", "stream_exposure",
              "privilege_escalation", "other"),
         nullable=False, index=True
@@ -31,7 +30,6 @@ class SecurityEvent(Base):
     created_at = Column(DateTime, server_default=func.now())
 
     device = relationship("CCTVDevice", back_populates="security_events")
-    gateway = relationship("MonitoringGateway", back_populates="security_events")
     evidence = relationship("IncidentEvidence", back_populates="event")
 
 
@@ -61,7 +59,7 @@ class SecurityIncident(Base):
     source_ip = Column(String(45))
     event_category = Column(String(100), nullable=False)
     detection_method = Column(
-        portable_enum("direct_camera", "network_gateway", "correlation", "manual"),
+        portable_enum("direct_camera", "correlation", "manual"),
         nullable=False
     )
     severity = Column(portable_enum("low", "medium", "high", "critical"), nullable=False, index=True)

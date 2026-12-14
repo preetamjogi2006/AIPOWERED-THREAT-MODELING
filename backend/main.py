@@ -14,7 +14,7 @@ from app.core.security import hash_password
 # Import all models to register them with Base
 from app.models import user, device, security  # noqa
 
-from app.api import auth, devices, incidents, notifications, ai_analysis, reports, gateways, websocket
+from app.api import auth, devices, incidents, notifications, ai_analysis, reports, websocket
 
 settings = get_settings()
 
@@ -54,7 +54,7 @@ def init_database():
                         "ALTER TABLE security_events MODIFY COLUMN event_type ENUM("
                         "'failed_login','rtsp_attempt','auth_failure',"
                         "'unknown_ip_access','stream_session','port_scan',"
-                        "'connection_attempt','onvif_event','gateway_event',"
+                        "'connection_attempt','onvif_event',"
                         "'config_tampering','untraced_access','stream_exposure',"
                         "'privilege_escalation','other') NOT NULL"
                     ))
@@ -122,7 +122,6 @@ app.include_router(incidents.router)
 app.include_router(notifications.router)
 app.include_router(ai_analysis.router)
 app.include_router(reports.router)
-app.include_router(gateways.router)
 app.include_router(websocket.router)
 
 

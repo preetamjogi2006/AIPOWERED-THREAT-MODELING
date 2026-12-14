@@ -91,7 +91,7 @@ def run_detection_engine(db: Session, event: SecurityEvent) -> Optional[Security
                 device_id=event.device_id,
                 source_ip=event.source_ip,
                 event_category=rule.rule_name,
-                detection_method="network_gateway" if event.gateway_id else "direct_camera",
+                detection_method="direct_camera",
                 severity=rule.severity,
                 confidence=_calculate_confidence(count, rule.threshold),
                 status="open",

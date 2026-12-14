@@ -2,14 +2,13 @@ import React, { useState } from 'react'
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import {
-  LayoutDashboard, Camera, Network, ShieldAlert,
+  LayoutDashboard, Camera, ShieldAlert,
   Bell, Brain, FileText, LogOut, Menu, X, AlertTriangle, Shield
 } from 'lucide-react'
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { to: '/devices', label: 'CCTV Registration', icon: Camera },
-  { to: '/connection', label: 'Hybrid Connection', icon: Network },
   { to: '/detection', label: 'Intrusion Detection', icon: ShieldAlert },
   { to: '/alerts', label: 'Instant Alerts', icon: Bell },
   { to: '/ai-analysis', label: 'AI Threat Analysis', icon: Brain },

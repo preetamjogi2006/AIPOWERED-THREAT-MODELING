@@ -141,7 +141,7 @@ def _deterministic_stride_mapping(
                 "Inferred Threat: Without centralized syslog/audit correlation, an actor could deny performing camera configuration or access actions."
             ),
             "recommended_mitigation": (
-                "Enable centralized NTP-synchronized syslog forwarding from the CCTV camera and monitoring gateway, "
+                "Enable centralized NTP-synchronized syslog forwarding from the CCTV camera, "
                 "and disable shared generic operator accounts."
             ),
         })
@@ -215,7 +215,7 @@ def _deterministic_stride_mapping(
             "impact": 3,
             "ai_analysis": (
                 f"Observed Evidence: {incident.description}. "
-                "Inferred Threat: Further inspection of camera logs and gateway telemetry is recommended."
+                "Inferred Threat: Further inspection of camera logs and network telemetry is recommended."
             ),
             "recommended_mitigation": incident.recommended_action or "Review camera logs and restrict network access.",
         })
@@ -373,7 +373,7 @@ def run_safe_validation(
         checks.append((
             "Secure Communication",
             "Not Tested",
-            "Run a connectivity test in Hybrid Connection first to verify HTTPS/TLS support.",
+            "Run a connectivity test in CCTV Registration first to verify HTTPS/TLS support.",
         ))
     elif device.supports_https:
         checks.append((

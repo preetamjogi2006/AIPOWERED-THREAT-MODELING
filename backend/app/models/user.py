@@ -28,7 +28,6 @@ class User(Base):
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
 
     devices = relationship("CCTVDevice", back_populates="owner", cascade="all, delete")
-    gateways = relationship("MonitoringGateway", back_populates="owner", cascade="all, delete")
     notifications = relationship("Notification", back_populates="recipient")
     reports = relationship("SecurityReport", back_populates="generated_by_user")
     audit_logs = relationship("AuditLog", back_populates="user")

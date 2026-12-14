@@ -54,24 +54,3 @@ class CameraCapability(Base):
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
 
     device = relationship("CCTVDevice", back_populates="capabilities")
-
-
-class MonitoringGateway(Base):
-    __tablename__ = "monitoring_gateways"
-
-    id = Column(Integer, primary_key=True, index=True)
-    gateway_name = Column(String(255), nullable=False)
-    api_key_hash = Column(String(512), nullable=False)
-    owner_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-    description = Column(Text)
-    connection_type = Column(portable_enum("mirror_port", "network_tap", "firewall_telemetry", "other"), default="mirror_port")
-    ip_address = Column(String(45))
-    status = Column(portable_enum("active", "inactive", "error"), default="inactive")
-    last_heartbeat = Column(DateTime)
-    last_event_time = Column(DateTime)
-    version = Column(String(50))
-    created_at = Column(DateTime, server_default=func.now())
-    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
-
-    owner = relationship("User", back_populates="gateways")
-    security_events = relationship("SecurityEvent", back_populates="gateway")
