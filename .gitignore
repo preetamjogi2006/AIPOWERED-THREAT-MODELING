@@ -1,0 +1,28 @@
+# Python / Backend
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.env
+*.sqlite3
+*.db
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Generated reports & archives
+reports/*.pdf
+SecuraEmbed_Complete_Project.zip
+
+# Leftover extraction directories
+A/
+Jogi/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

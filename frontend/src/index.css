@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Background and surfaces */
+  --bg-main: #080F1D;
+  --bg-card: #1E293B;
+  --bg-input: #0F172A;
+
+  /* Primary colors */
+  --color-cyan-primary: #06B6D4;
+  --color-cyan-heading: #12B8D0;
+
+  /* Borders */
+  --border-color: #334155;
+
+  /* Text colors */
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+
+  /* Error colors */
+  --error-bg: #4A252D;
+  --error-border: #9F303A;
+  --error-text: #FCA5A5;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-color);
+  }
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    @apply font-mono antialiased;
+    margin: 0;
+    padding: 0;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-main); }
+  ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-cyan-primary); }
+}
+
+@layer components {
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    @apply rounded-xl p-5 shadow-lg transition-colors duration-150;
+  }
+  .subpanel {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    @apply rounded-lg p-3.5;
+  }
+  .page-title {
+    color: var(--color-cyan-heading);
+    @apply text-2xl font-bold tracking-tight flex items-center gap-2.5;
+  }
+  .page-subtitle {
+    color: var(--text-secondary);
+    @apply text-sm mt-1;
+  }
+  .section-title {
+    color: var(--color-cyan-heading);
+    @apply font-bold text-base flex items-center gap-2;
+  }
+  .btn-primary {
+    background-color: var(--color-cyan-primary);
+    color: var(--bg-main);
+    @apply font-bold px-4 py-2 rounded-lg transition-all duration-150
+           hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-cyan-400/50
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    @apply font-semibold px-4 py-2 rounded-lg transition-all duration-150
+           hover:border-cyber-cyan hover:text-cyber-cyan
+           focus:outline-none focus:ring-2 focus:ring-cyan-400/40
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid var(--error-border);
+    @apply font-bold px-4 py-2 rounded-lg transition-all duration-150
+           hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-red-400/40
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    @apply rounded-lg px-3 py-2 w-full text-sm transition-colors duration-150
+           placeholder:text-slate-400/60
+           focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyan-400/40;
+  }
+  .label {
+    color: var(--text-secondary);
+    @apply text-xs font-medium mb-1.5 block;
+  }
+  .error-box {
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+    @apply text-sm px-4 py-3 rounded-lg;
+  }
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4;
+  }
+  .modal-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    @apply rounded-xl w-full shadow-2xl;
+  }
+  .table-head {
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+  .table-row {
+    border-bottom: 1px solid var(--border-color);
+    @apply transition-colors duration-100 hover:bg-slate-900/60;
+  }
+  .badge-critical {
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+    @apply text-xs px-2 py-0.5 rounded font-bold;
+  }
+  .badge-high     { @apply bg-orange-950/80 border border-orange-700/70 text-orange-300 text-xs px-2 py-0.5 rounded font-bold; }
+  .badge-medium   { @apply bg-yellow-950/80 border border-yellow-700/70 text-yellow-300 text-xs px-2 py-0.5 rounded font-bold; }
+  .badge-low      { @apply bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 text-xs px-2 py-0.5 rounded font-bold; }
+  .badge-online   { @apply bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 text-xs px-2 py-0.5 rounded font-medium; }
+  .badge-offline  {
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+    @apply text-xs px-2 py-0.5 rounded font-medium;
+  }
+  .badge-unknown  {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    @apply text-xs px-2 py-0.5 rounded;
+  }
+  .sim-badge      { @apply bg-orange-700/90 text-orange-100 text-xs px-2 py-0.5 rounded font-bold; }
+}
